@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080D1B">
+<title>You are offline | TIXORA Digital</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#080D1B;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:24px}
+  .card{max-width:420px;width:100%}
+  img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 18px}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:6px;padding-left:6px}
+  .tag{font-size:10px;letter-spacing:4px;color:#f0abfc;font-weight:bold;margin-bottom:28px}
+  h2{font-size:20px;margin:0 0 10px}
+  p{color:#cbd5e1;line-height:1.6;margin:0 0 22px;font-size:15px}
+  button{background:#a21caf;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:16px;font-weight:bold;cursor:pointer}
+  button:active{opacity:.85}
+  .status{margin-top:18px;font-size:13px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="/icons/icon-192x192.png" alt="TIXORA logo" width="96" height="96">
+  <h1>TIXORA</h1>
+  <div class="tag">DISCOVER. BOOK. EXPERIENCE.</div>
+  <h2>You are offline</h2>
+  <p>TIXORA needs an internet connection to show events and book tickets. Please check your data or Wi-Fi and try again.</p>
+  <button id="retry" type="button">Try again</button>
+  <div class="status" id="status">Waiting for connection...</div>
+</div>
+<script>
+  document.getElementById('retry').addEventListener('click', function () { location.href = '/'; });
+  function check() {
+    var s = document.getElementById('status');
+    if (navigator.onLine) { s.textContent = 'Back online. Opening TIXORA...'; setTimeout(function () { location.href = '/'; }, 600); }
+    else { s.textContent = 'Waiting for connection...'; }
+  }
+  window.addEventListener('online', check);
+  check();
+</script>
+</body>
+</html>
